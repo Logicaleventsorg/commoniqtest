@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Town Talent Exam 2027</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@700&family=Mukta:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#14285a;--gold:#e3ab2f;--ink:#1c2333;--bg:#fff;--soft:#eef2fa}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:17px/1.6 Mukta,sans-serif;color:var(--ink);background:var(--bg)}
+h1,h2{font-family:Fraunces,serif;line-height:1.15;margin:0 0 16px}
+nav{position:sticky;top:0;background:var(--navy);display:flex;gap:18px;padding:12px 16px;overflow-x:auto;white-space:nowrap}
+nav a{color:#fff;text-decoration:none}
+header{background:radial-gradient(circle at 85% 20%,#2c4a9a,#14285a 60%);color:#fff;padding:64px 16px;border-bottom:8px double var(--gold)}
+header .wrap{display:flex;flex-wrap:wrap;gap:28px;align-items:center;justify-content:space-between}
+.date{background:#fff;color:var(--navy);border-top:14px solid var(--gold);border-radius:8px;padding:12px 30px;text-align:center;font:700 1.2rem Fraunces,serif;transform:rotate(3deg)}
+.date b{display:block;font-size:4.5rem;line-height:1}
+h2{border-left:6px solid var(--gold);padding-left:12px;color:var(--navy)}
+input:focus,select:focus,a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.scroll{overflow-x:auto}
+th{text-align:left;padding:10px 4px;border-bottom:3px solid var(--gold)}
+h1{font-size:clamp(2.2rem,8vw,4rem)}
+.wrap{max-width:720px;margin:auto}
+section{padding:44px 16px;scroll-margin-top:40px}
+section:nth-of-type(even){background:var(--soft)}
+table{width:100%;border-collapse:collapse}
+td{padding:10px 4px;border-bottom:1px solid #cbd3e6;vertical-align:top}
+td:first-child{font-weight:600;width:38%}
+label{display:block;font-weight:600;margin-top:12px}
+input,select{width:100%;padding:11px;font:inherit;border:1px solid #8c97b5;border-radius:6px;background:#fff}
+input[type=checkbox]{width:auto;margin-right:8px}
+button,.btn{display:inline-block;margin-top:16px;padding:12px 26px;font:600 1rem Mukta,sans-serif;background:var(--gold);color:var(--navy);border:0;border-radius:6px;cursor:pointer;text-decoration:none}
+button:disabled{opacity:.6}
+footer{background:var(--navy);color:#fff;padding:24px 16px;text-align:center}
+#syllabus td,#syllabus th{width:auto;padding:8px;border:1px solid #cbd3e6}
+#register{background:var(--soft)}
+#reg>label,.intro{background:#fff;border:1px solid #d5dbe8;border-radius:10px;padding:22px;margin:0 0 12px}
+.intro{border-top:10px solid var(--navy)}
+#reg>label::after{content:""}
+#reg input:not([type=checkbox]),#reg select{display:block;margin-top:14px;border:0;border-bottom:1px solid #8c97b5;border-radius:0;padding:8px 0}
+#reg>label:focus-within{border-left:6px solid var(--gold)}
+.req{color:#c5221f}
+button[type=reset]{background:none;float:right}
+.face{width:170px;border-radius:50%;border:5px solid var(--gold)}
+header .wrap>div:first-child{flex-basis:100%}
+#toppers td{width:auto}
+#toppers tr:nth-child(-n+4) td{background:#fdf1d3;font-weight:600}
+body{display:flex;flex-direction:column;min-height:100vh;background:var(--soft)}
+section,section:nth-of-type(even){display:none;background:none}
+section.on{display:block}
+footer{margin-top:auto}
+section.on>.wrap{background:#fff;border-radius:14px;padding:24px;box-shadow:0 4px 18px #14285a1a}
+#register.on>.wrap{background:none;box-shadow:none;padding:0}
+nav{flex-wrap:wrap;z-index:2;gap:4px 8px;justify-content:center}
+nav a{padding:4px 10px;border-radius:20px}
+nav a[aria-current]{background:var(--gold);color:var(--navy);font-weight:600}
+header[hidden]{display:none}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.tiles a{display:block;padding:22px;border:1px solid #d5dbe8;border-top:5px solid var(--gold);border-radius:10px;color:var(--navy);font-weight:600;text-decoration:none}
+.tiles a:hover{background:var(--soft)}
+@media(max-width:600px){nav{flex-wrap:nowrap;justify-content:flex-start}header{padding:32px 16px}.face{margin:auto}.date{margin:auto}}
+</style>
+</head>
+<body>
+<nav><a href="#home">Home</a><a href="#details">Exam details</a><a href="#venue">Venue</a><a href="#syllabus">Syllabus</a><a href="#prizes">Prizes</a><a href="#toppers">Toppers</a><a href="#register">Register</a><a href="#card">Admit card</a><a href="#result">Result</a><a href="#contact">Contact</a></nav>
+<header><div class="wrap"><div>
+<h1 id="title"></h1>
+<p lang="hi">स्व. कानाराम जी गोदारा (भूतपूर्व सरपंच), बरसिंहसर की स्मृति में</p>
+<p lang="hi">उद्देश्य: छात्र-छात्राओं के ज्ञान-विज्ञान, तर्कशीलता, लेखन शैली और भाषा ज्ञान का विकास करना।</p>
+<p>For Class 12 pass students, age 18 to 33.</p>
+<p id="count"></p>
+<a class="btn" href="#register">Register now</a>
+</div><img class="face" src="data:image/jpeg;base64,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" alt="Late Shri Kanaram Ji Godara">
+<div class="date"><b>31</b>January 2027</div></div></header>
+
+<section id="home"><div class="wrap"><div class="tiles"><a href="#details">Exam date and details</a><a href="#syllabus">Syllabus</a><a href="#register">Register</a><a href="#card">Download admit card</a><a href="#venue">Venue</a><a href="#prizes">Prizes</a><a href="#toppers">Past toppers</a><a href="#result">Result</a><a href="#contact">Contact</a></div></div></section>
+
+<section id="details"><div class="wrap"><h2>Exam details</h2><table id="info"></table></div></section>
+
+<section id="venue"><div class="wrap"><h2>Venue</h2><p id="place"></p>
+<p>Last year's (2026) centres, tap to open in Google Maps:</p>
+<p lang="hi"><a href="https://www.google.com/maps/search/?api=1&query=Amar+Jyoti+Secondary+School+Gopeshwar+Basti+Gangashahar+Bikaner" target="_blank" rel="noopener">बीकानेर: अमर ज्योति सैकेण्डरी स्कूल, गोपेश्वर बस्ती, गंगाशहर</a></p>
+<p lang="hi"><a href="https://www.google.com/maps/search/?api=1&query=Arjun+English+Academy+School+Barsinghsar+Bikaner" target="_blank" rel="noopener">बरसिंहसर: अर्जुन इंग्लिश एकेडमी सी. सै. स्कूल</a></p></div></section>
+
+<section id="syllabus"><div class="wrap"><h2>Syllabus and pattern</h2>
+<p><a class="btn" href="syllabus.docx" download>Download syllabus</a></p>
+<div lang="hi"><div class="scroll"><table>
+
+<thead>
+<tr class="header">
+<th><p><strong>सामान्य ज्ञान, सामान्य विज्ञान एवं निबंध प्रतियोगिता</strong></p>
+<p>पात्रता: 12वीं उत्तीर्ण छात्र | परीक्षा पैटर्न एवं विस्तृत पाठ्यक्रम (Syllabus)</p></th>
+</tr>
+</thead>
+<tbody>
+</tbody>
+</table></div>
+<p><strong>1. परीक्षा पैटर्न एवं अंक विभाजन (कुल अंक: 100 | संभावित समय: 2.5 घंटे)</strong></p>
+<div class="scroll"><table>
+
+<thead>
+<tr class="header">
+<th><strong>खंड (Section)</strong></th>
+<th><strong>विषय-वस्तु</strong></th>
+<th><strong>प्रश्नों की संख्या</strong></th>
+<th><strong>शब्द सीमा</strong></th>
+<th><strong>कुल अंक</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>भाग - अ<br />
+(Objective)</strong></td>
+<td>संयुक्त सामान्य ज्ञान एवं सामान्य विज्ञान</td>
+<td>30 बहुविकल्पीय प्रश्न<br />
+(1 अंक प्रत्येक)</td>
+<td>लागू नहीं</td>
+<td><strong>30 अंक</strong></td>
+</tr>
+<tr class="even">
+<td><strong>भाग - ब<br />
+(Subjective)</strong></td>
+<td>संयुक्त सामान्य ज्ञान एवं सामान्य विज्ञान</td>
+<td>10 लघु उत्तरीय प्रश्न<br />
+(4 अंक प्रत्येक)</td>
+<td>50 शब्द<br />
+प्रति प्रश्न</td>
+<td><strong>40 अंक</strong></td>
+</tr>
+<tr class="odd">
+<td><strong>भाग - स<br />
+(Essay)</strong></td>
+<td>निबंध लेखन<br />
+(दिए गए 4 विकल्पों में से कोई 1)</td>
+<td>1 निबंध</td>
+<td>400 – 500<br />
+शब्द</td>
+<td><strong>30 अंक</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>2. भाग - अ (ऑब्जेक्टिव) एवं भाग - ब (सब्जेक्टिव) का संयुक्त सिलेबस (70 अंक)</strong></p>
+<p><em>नोट: इसी संयुक्त पाठ्यक्रम में से भाग-अ के लिए 30 वस्तुनिष्ठ (Objective) प्रश्न तथा भाग-ब के लिए 10 लघु उत्तरीय (Subjective) प्रश्न (प्रत्येक 4 अंक, शब्द सीमा 50 शब्द) पूछे जाएंगे।</em></p>
+<p><strong>1. भारतीय विरासत, इतिहास एवं संस्कृति:</strong></p>
+<blockquote>
+<p>• भारतीय स्वतंत्रता संग्राम की प्रमुख घटनाएं, आंदोलन और महापुरुषों का योगदान।</p>
+<p>• भारत व राजस्थान की प्रमुख स्थापत्य कला, लोक नृत्य, त्योहार, मेले एवं जल संरक्षण की पारंपरिक विधियां।</p>
+</blockquote>
+<p><strong>2. भारतीय राजव्यवस्था एवं नागरिक कर्तव्य:</strong></p>
+<blockquote>
+<p>• संविधान की प्रस्तावना, मौलिक अधिकार, मौलिक कर्तव्य और प्रमुख संवैधानिक पद (राष्ट्रपति, प्रधानमंत्री, राज्यपाल)।</p>
+<p>• पंचायती राज व्यवस्था की भूमिका एवं लोकतंत्र में मतदान का महत्व।</p>
+</blockquote>
+<p><strong>3. भूगोल, पर्यावरण एवं ऊर्जा संसाधन:</strong></p>
+<blockquote>
+<p>• भारत एवं राजस्थान की प्रमुख नदियां, पर्वत, राष्ट्रीय उद्यान, जलवायु और प्रमुख फसलें।</p>
+<p>• जलवायु परिवर्तन, ग्लोबल वार्मिंग, ओजोन परत क्षरण, जैव विविधता संरक्षण एवं नवीकरणीय ऊर्जा (सौर ऊर्जा)।</p>
+</blockquote>
+<p><strong>4. अर्थव्यवस्था, डिजिटल भारत एवं जनकल्याण:</strong></p>
+<blockquote>
+<p>• भारतीय अर्थव्यवस्था की बुनियादी बातें, बैंकिंग, डिजिटल भुगतान (UPI) के लाभ और स्टार्टअप संस्कृति।</p>
+<p>• प्रमुख सरकारी जनकल्याणकारी योजनाओं के उद्देश्य और समाज पर प्रभाव।</p>
+</blockquote>
+<p><strong>5. समसामयिक घटनाएं (Current Affairs):</strong></p>
+<blockquote>
+<p>• पिछले 6–12 महीनों की राष्ट्रीय एवं अंतरराष्ट्रीय प्रमुख घटनाएं, खेलकूद, प्रमुख पुरस्कार, शिखर सम्मेलन और नई नियुक्तियां।</p>
+</blockquote>
+<p><strong>6. दैनिक जीवन में भौतिकी एवं रसायन:</strong></p>
+<blockquote>
+<p>• प्रमुख वैज्ञानिक यंत्र, मात्रक (Units) तथा प्रकाश, ध्वनि, विद्युत और ऊर्जा संरक्षण के व्यावहारिक सिद्धांत।</p>
+<p>• अम्ल, क्षार, लवण और दैनिक जीवन में उपयोगी रसायनों (बेकिंग सोडा, ब्लीचिंग पाउडर, प्लास्टर ऑफ पेरिस आदि) के उपयोग।</p>
+</blockquote>
+<p><strong>7. मानव स्वास्थ्य, पोषण एवं रोग:</strong></p>
+<blockquote>
+<p>• मानव शरीर के प्रमुख तंत्र, संतुलित आहार के घटक और विटामिनों की कमी से होने वाले रोग।</p>
+<p>• संक्रामक एवं जीवनशैली जनित रोगों (मधुमेह, उच्च रक्तचाप) की रोकथाम तथा टीकाकरण का महत्व।</p>
+</blockquote>
+<p><strong>8. प्रदूषण एवं कचरा प्रबंधन:</strong></p>
+<blockquote>
+<p>• वायु, जल व मृदा प्रदूषण, प्लास्टिक प्रदूषण, ई-कचरा (E-waste) प्रबंधन और स्वच्छता का वैज्ञानिक महत्व।</p>
+</blockquote>
+<p><strong>9. अंतरिक्ष एवं रक्षा प्रौद्योगिकी:</strong></p>
+<blockquote>
+<p>• भारतीय अंतरिक्ष अनुसंधान संगठन (ISRO) के प्रमुख मिशन (चंद्रयान, आदित्य-L1, गगनयान) और उपलब्धियां।</p>
+<p>• भारत की प्रमुख रक्षा तकनीकों (प्रमुख मिसाइलें आदि) की सामान्य जानकारी।</p>
+</blockquote>
+<p><strong>10. सूचना प्रौद्योगिकी एवं साइबर सुरक्षा:</strong></p>
+<blockquote>
+<p>• कंप्यूटर व इंटरनेट का बुनियादी ज्ञान, आर्टिफिशियल इंटेलिजेंस (AI) के दैनिक जीवन में लाभ एवं चुनौतियां।</p>
+<p>• साइबर अपराधों (ऑनलाइन ठगी आदि) से बचाव के उपाय।</p>
+</blockquote>
+<p><strong>3. भाग - स: निबंध प्रतियोगिता का पाठ्यक्रम (30 अंक | शब्द सीमा: 400–500 शब्द)</strong></p>
+<p>परीक्षा में निम्नलिखित 4 क्षेत्रों से 1-1 विषय देकर कुल 4 विकल्प दिए जाएंगे, जिनमें से किसी एक विषय पर निबंध लिखना होगा:</p>
+<blockquote>
+<p><strong>1. सामाजिक सरोकार:</strong> नशा मुक्त समाज के निर्माण में युवाओं की भूमिका / सोशल मीडिया का युवाओं पर प्रभाव।</p>
+<p><strong>2. विज्ञान और भविष्य:</strong> आर्टिफिशियल इंटेलिजेंस (AI): अवसर या चुनौती / अंतरिक्ष विज्ञान में भारत के बढ़ते कदम।</p>
+<p><strong>3. पर्यावरण संरक्षण:</strong> जल संरक्षण आज की सबसे बड़ी आवश्यकता / प्लास्टिक मुक्त भारत की ओर बढ़ते कदम।</p>
+<p><strong>4. राष्ट्र निर्माण एवं शिक्षा:</strong> विकसित भारत @2047 में युवाओं का योगदान / कौशल विकास और आत्मनिर्भर युवा।</p>
+</blockquote>
+<div class="scroll"><table>
+
+<thead>
+<tr class="header">
+<th><p><strong>नोटिस बोर्ड / पंपलेट हेतु संक्षिप्त पाठ्यक्रम सारांश (12वीं उत्तीर्ण स्तर – कुल अंक: 100)</strong></p>
+<blockquote>
+<p><strong>• भाग-अ (ऑब्जेक्टिव - 30 अंक):</strong> संयुक्त सामान्य ज्ञान एवं सामान्य विज्ञान से कुल 30 बहुविकल्पीय प्रश्न (1 अंक प्रत्येक)।</p>
+<p><strong>• भाग-ब (सब्जेक्टिव - 40 अंक):</strong> संयुक्त सामान्य ज्ञान एवं सामान्य विज्ञान से कुल 10 लघु उत्तरीय प्रश्न (4 अंक प्रत्येक, शब्द सीमा: 50 शब्द)।</p>
+<p><strong>• भाग-स (निबंध - 30 अंक):</strong> दिए गए 4 विषयों में से किसी एक पर निबंध लेखन (शब्द सीमा: 400–500 शब्द)।</p>
+</blockquote></th>
+</tr>
+</thead>
+<tbody>
+</tbody>
+</table></div>
+</div></div></section>
+
+<section id="prizes"><div class="wrap"><h2>Prizes</h2>
+<table>
+<tr><td>1st rank</td><td>₹11,000 cash and certificate</td></tr>
+<tr><td>2nd rank</td><td>₹5,100 cash and certificate</td></tr>
+<tr><td>3rd rank</td><td>₹3,100 cash and certificate</td></tr>
+</table></div></section>
+
+<section id="toppers"><div class="wrap"><h2>Past toppers</h2>
+<p>Exam held on 22 February 2026, marks out of 100.</p>
+<table>
+<tr><th>Rank</th><th>Name</th><th>Marks</th></tr>
+<tr><td>1</td><td>Seema Siyag</td><td>78.25</td></tr>
+<tr><td>2</td><td>Ramdev Gaat</td><td>71.50</td></tr>
+<tr><td>3</td><td>Mastu Devi</td><td>71.00</td></tr>
+<tr><td>4</td><td>Kiran Buriya</td><td>69.50</td></tr>
+<tr><td>5</td><td>Virandra Kadwasara</td><td>69.50</td></tr>
+<tr><td>6</td><td>Kritika Godara</td><td>69.00</td></tr>
+<tr><td>7</td><td>Siya Choudhary</td><td>68.75</td></tr>
+<tr><td>8</td><td>Sukhram Jakhar</td><td>67.00</td></tr>
+<tr><td>9</td><td>Teena Godara</td><td>66.00</td></tr>
+<tr><td>10</td><td>Bhagwati Kanwar</td><td>64.75</td></tr>
+</table></div></section>
+
+<section id="register"><div class="wrap"><div class="intro"><h2>Registration form</h2>
+<p>Please fill the form in English. <span class="req">* Required</span></p></div>
+<form id="reg">
+<label>Student name <span class="req">*</span><input name="name" required maxlength="50" pattern="[A-Za-z][A-Za-z .]*"></label>
+<label>Parent's name <span class="req">*</span><input name="parent" required maxlength="50" pattern="[A-Za-z][A-Za-z .]*"></label>
+<label>Date of birth <span class="req">*</span><input name="dob" type="date" min="1993-01-01" max="2009-01-01" required></label>
+<label>Qualification <span class="req">*</span><select name="cls" required><option value="">Choose</option><option>12th pass</option><option>College student</option><option>Graduate or higher</option></select></label>
+<label>School or college <span class="req">*</span><input name="school" required maxlength="80" pattern="[A-Za-z0-9][A-Za-z0-9 .,'\-]*"></label>
+<label>Mobile, yours or guardian's (10 digits) <span class="req">*</span><input name="mobile" required pattern="[6-9][0-9]{9}" inputmode="numeric"></label>
+<label>Email <span class="req">*</span><input name="email" type="email" required></label>
+<label><input type="checkbox" required>I have passed Class 12 and my details are correct.</label>
+<button>Submit</button>
+<button type="reset">Clear form</button>
+</form>
+<div id="regMsg" role="status"></div></div></section>
+
+<section id="card"><div class="wrap"><h2>Download admit card</h2>
+<form id="find">
+<label>Mobile number<input name="mobile" required pattern="[6-9][0-9]{9}" inputmode="numeric"></label>
+<label>Date of birth<input name="dob" type="date" required></label>
+<button>Find my admit card</button>
+</form>
+<div id="findMsg" role="status"></div></div></section>
+
+<section id="result"><div class="wrap"><h2>Result</h2>
+<form id="res">
+<label>Roll number<input name="roll" required placeholder="EX2027-001"></label>
+<label>Date of birth<input name="dob" type="date" required></label>
+<button>Check result</button>
+</form>
+<div id="resMsg" role="status"></div></div></section>
+
+<section id="contact"><div class="wrap"><h2>Contact</h2><p id="org"></p>
+<table lang="hi">
+<tr><td>ओमप्रकाश गोदारा</td><td><a href="tel:+919680370740">9680370740</a></td></tr>
+<tr><td>सुखराम गोदारा</td><td><a href="tel:+919928055347">9928055347</a></td></tr>
+<tr><td>माँगीलाल मूण्ड</td><td><a href="tel:+919799448441">9799448441</a></td></tr>
+</table>
+<p lang="hi">सौजन्य से: श्री गुमानीराम गोदारा ('AA' क्लास ठेकेदार IGNP)</p></div></section>
+<footer id="foot"></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+// ===== EDIT THESE =====
+const API = "https://script.google.com/macros/s/AKfycbx2VD3wiCMiqpnOTdjQiChxQTWzL_XjL7Gmc4PDhyU7ylep-robfZ1S-x8T_Uth2Fx7Mg/exec";
+const EXAM = {
+  name: "GK and Writing Competition 2027",
+  date: "2027-01-31",
+  time: "10:00 AM to 12:30 PM",
+  venue: "To be announced",
+  map: "",  // when decided, write the full place name and town here
+  classes: "12th pass and above",
+  lastDate: "2027-01-20",
+  organiser: "For more information, contact:"
+};
+// ======================
+const $ = id => document.getElementById(id);
+const nice = d => new Date(d+"T00:00").toLocaleDateString("en-IN",{day:"numeric",month:"long",year:"numeric"});
+$("title").textContent = "सामान्य ज्ञान एवं लेखन प्रतियोगिता";
+$("foot").textContent = document.title = EXAM.name;
+$("org").textContent = EXAM.organiser;
+$("info").innerHTML = [["Exam date",nice(EXAM.date)],["Time",EXAM.time],["Who can apply",EXAM.classes],["Last date to register",nice(EXAM.lastDate)]].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join("");
+if(EXAM.map){
+  const a = document.createElement("a");
+  a.href = "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(EXAM.map);
+  a.target = "_blank"; a.rel = "noopener"; a.className = "btn";
+  a.textContent = EXAM.venue+" (open in Google Maps)";
+  $("place").append(a);
+} else $("place").textContent = "The venue is not decided yet. It will be announced here.";
+const days = Math.ceil((new Date(EXAM.date+"T00:00") - new Date())/864e5);
+$("count").textContent = days>0 ? `${days} days left. Exam on ${nice(EXAM.date)}.` : `Exam date: ${nice(EXAM.date)}`;
+
+function pdf(s){
+  const d = new jspdf.jsPDF();
+  d.setDrawColor(20,40,90).setLineWidth(1.5).rect(10,10,190,190);
+  d.setFillColor(20,40,90).rect(10,10,190,30,"F");
+  d.setTextColor(255).setFontSize(18).text(EXAM.name,105,24,{align:"center"});
+  d.setFontSize(12).text("Admit Card",105,34,{align:"center"});
+  d.setTextColor(0);
+  let y = 55;
+  [["Roll number",s.roll],["Student",s.name],["Parent",s.parent],["Date of birth",nice(s.dob)],["Qualification",s.cls],["College",s.school],["Exam date",nice(EXAM.date)],["Time",EXAM.time],["Venue",EXAM.venue]].forEach(r=>{
+    d.setFont("helvetica","bold").text(r[0],20,y);
+    const lines = d.setFont("helvetica","normal").splitTextToSize(String(r[1]),120);
+    d.text(lines,70,y); y += 6*lines.length+5;
+  });
+  d.setFontSize(10).text(["Bring this card and a photo ID. Reach 30 minutes early.","Mobile phones are not allowed in the exam hall."],20,170);
+  d.text("Invigilator's signature: ______________",110,192);
+  d.save(`admit-card-${s.roll}.pdf`);
+}
+
+function show(box, students, text){
+  box.textContent = text;
+  students.forEach(s=>{
+    const b = document.createElement("button");
+    b.textContent = `Download admit card (${s.roll})`;
+    b.onclick = ()=>pdf(s);
+    box.append(document.createElement("br"), b);
+  });
+}
+
+function handle(formId, action, boxId){
+  $(formId).onsubmit = async e=>{
+    e.preventDefault();
+    const form = e.target, btn = form.querySelector("button"), box = $(boxId);
+    btn.disabled = true; box.textContent = "Please wait…";
+    try{
+      const body = JSON.stringify({action, ...Object.fromEntries(new FormData(form))});
+      const r = await (await fetch(API,{method:"POST",body})).json();
+      if(!r.ok) box.textContent = r.error;
+      else if(r.message){ box.textContent = r.message; }
+      else { show(box, r.students, action==="register" ? "Registration complete." : "Record found."); form.reset(); }
+    }catch{ box.textContent = "Could not connect. Check your internet and try again."; }
+    btn.disabled = false;
+  };
+}
+handle("reg","register","regMsg");
+handle("find","find","findMsg");
+handle("res","result","resMsg");
+
+function page(){
+  const id = location.hash.slice(1), cur = document.querySelector(`section[id="${id}"]`) ? id : "home";
+  document.querySelectorAll("section").forEach(s=>s.classList.toggle("on", s.id===cur));
+  document.querySelectorAll("nav a").forEach(a=>a.getAttribute("href")==="#"+cur ? a.setAttribute("aria-current","page") : a.removeAttribute("aria-current"));
+  document.querySelector("header").hidden = cur!=="home";
+  scrollTo(0,0); setTimeout(()=>scrollTo(0,0));
+}
+addEventListener("hashchange",page); page();
+</script>
+</body>
+</html>
