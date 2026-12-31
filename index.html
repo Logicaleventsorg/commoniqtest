@@ -249,6 +249,7 @@ header[hidden]{display:none}
 <label>Student name <span class="req">*</span><input name="name" required maxlength="50" pattern="[A-Za-z][A-Za-z .]*"></label>
 <label>Parent's name <span class="req">*</span><input name="parent" required maxlength="50" pattern="[A-Za-z][A-Za-z .]*"></label>
 <label>Date of birth <span class="req">*</span><input name="dob" type="date" min="1993-01-01" max="2009-01-01" required></label>
+<label>Passport size photo <span class="req">*</span><input name="photo" type="file" accept="image/*" required></label>
 <label>Qualification <span class="req">*</span><select name="cls" required><option value="">Choose</option><option>12th pass</option><option>College student</option><option>Graduate or higher</option></select></label>
 <label>School or college <span class="req">*</span><input name="school" required maxlength="80" pattern="[A-Za-z0-9][A-Za-z0-9 .,'\-]*"></label>
 <label>Mobile, yours or guardian's (10 digits) <span class="req">*</span><input name="mobile" required pattern="[6-9][0-9]{9}" inputmode="numeric"></label>
@@ -287,7 +288,7 @@ header[hidden]{display:none}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
 // ===== EDIT THESE =====
-const API = "https://script.google.com/macros/s/AKfycbx2VD3wiCMiqpnOTdjQiChxQTWzL_XjL7Gmc4PDhyU7ylep-robfZ1S-x8T_Uth2Fx7Mg/exec";
+const API = "https://script.google.com/macros/s/AKfycbzTYpg6ZanlpsqvW6u42rV5pNPFbCygscIEmOGV35jz1i2xQyDBc_iikvfwTF5YSwL9tg/exec";
 const EXAM = {
   name: "GK and Writing Competition 2027",
   date: "2027-01-31",
@@ -315,6 +316,18 @@ if(EXAM.map){
 const days = Math.ceil((new Date(EXAM.date+"T00:00") - new Date())/864e5);
 $("count").textContent = days>0 ? `${days} days left. Exam on ${nice(EXAM.date)}.` : `Exam date: ${nice(EXAM.date)}`;
 
+// crop to passport shape and shrink, so uploads stay small
+async function shrink(file){
+  const img = new Image();
+  img.src = URL.createObjectURL(file);
+  await img.decode();
+  const c = document.createElement("canvas"); c.width = 300; c.height = 400;
+  const k = Math.max(300/img.width, 400/img.height);
+  c.getContext("2d").drawImage(img, (300-img.width*k)/2, (400-img.height*k)/2, img.width*k, img.height*k);
+  URL.revokeObjectURL(img.src);
+  return c.toDataURL("image/jpeg", 0.8);
+}
+
 function pdf(s){
   const d = new jspdf.jsPDF();
   d.setDrawColor(20,40,90).setLineWidth(1.5).rect(10,10,190,190);
@@ -322,10 +335,14 @@ function pdf(s){
   d.setTextColor(255).setFontSize(18).text(EXAM.name,105,24,{align:"center"});
   d.setFontSize(12).text("Admit Card",105,34,{align:"center"});
   d.setTextColor(0);
+  d.setLineWidth(0.3).rect(152,48,38,50);
+  if(s.photo) d.addImage(s.photo,"JPEG",152,48,38,50);
+  else d.setFontSize(9).text("Paste photo here",171,74,{align:"center"});
+  d.setFontSize(12);
   let y = 55;
   [["Roll number",s.roll],["Student",s.name],["Parent",s.parent],["Date of birth",nice(s.dob)],["Qualification",s.cls],["College",s.school],["Exam date",nice(EXAM.date)],["Time",EXAM.time],["Venue",EXAM.venue]].forEach(r=>{
     d.setFont("helvetica","bold").text(r[0],20,y);
-    const lines = d.setFont("helvetica","normal").splitTextToSize(String(r[1]),120);
+    const lines = d.setFont("helvetica","normal").splitTextToSize(String(r[1]),75);
     d.text(lines,70,y); y += 6*lines.length+5;
   });
   d.setFontSize(10).text(["Bring this card and a photo ID. Reach 30 minutes early.","Mobile phones are not allowed in the exam hall."],20,170);
@@ -349,7 +366,12 @@ function handle(formId, action, boxId){
     const form = e.target, btn = form.querySelector("button"), box = $(boxId);
     btn.disabled = true; box.textContent = "Please wait…";
     try{
-      const body = JSON.stringify({action, ...Object.fromEntries(new FormData(form))});
+      const data = {action, ...Object.fromEntries(new FormData(form))};
+      if(action==="register"){
+        try{ data.photo = await shrink(data.photo); }
+        catch{ box.textContent = "Could not read that photo. Please choose a JPG or PNG image."; btn.disabled = false; return; }
+      }
+      const body = JSON.stringify(data);
       const r = await (await fetch(API,{method:"POST",body})).json();
       if(!r.ok) box.textContent = r.error;
       else if(r.message){ box.textContent = r.message; }
