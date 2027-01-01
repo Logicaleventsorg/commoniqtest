@@ -79,10 +79,11 @@ header[hidden]{display:none}
 
 <section id="details"><div class="wrap"><h2>Exam details</h2><table id="info"></table></div></section>
 
-<section id="venue"><div class="wrap"><h2>Venue</h2><p id="place"></p>
-<p>Last year's (2026) centres, tap to open in Google Maps:</p>
+<section id="venue"><div class="wrap"><h2>Exam centres</h2>
+<p>Choose one of these three centres when you register. Tap a name to open Google Maps.</p>
 <p lang="hi"><a href="https://www.google.com/maps/search/?api=1&query=Amar+Jyoti+Secondary+School+Gopeshwar+Basti+Gangashahar+Bikaner" target="_blank" rel="noopener">बीकानेर: अमर ज्योति सैकेण्डरी स्कूल, गोपेश्वर बस्ती, गंगाशहर</a></p>
-<p lang="hi"><a href="https://www.google.com/maps/search/?api=1&query=Arjun+English+Academy+School+Barsinghsar+Bikaner" target="_blank" rel="noopener">बरसिंहसर: अर्जुन इंग्लिश एकेडमी सी. सै. स्कूल</a></p></div></section>
+<p lang="hi"><a href="https://www.google.com/maps/search/?api=1&query=Arjun+English+Academy+School+Barsinghsar+Bikaner" target="_blank" rel="noopener">बरसिंहसर: अर्जुन इंग्लिश एकेडमी सी. सै. स्कूल</a></p>
+<p lang="hi"><a href="https://www.google.com/maps/search/?api=1&query=Choudhary+Charan+Singh+Girls+Hostel+Tilak+Nagar+Bikaner+334001" target="_blank" rel="noopener">बीकानेर: चौधरी चरण सिंह कन्या छात्रावास, तिलक नगर</a> <strong style="color:#c5221f">(केवल छात्राओं के लिए / Girls only)</strong></p></div></section>
 
 <section id="syllabus"><div class="wrap"><h2>Syllabus and pattern</h2>
 <p><a class="btn" href="syllabus.docx" download>Download syllabus</a></p>
@@ -250,11 +251,17 @@ header[hidden]{display:none}
 <label>Parent's name <span class="req">*</span><input name="parent" required maxlength="50" pattern="[A-Za-z][A-Za-z .]*"></label>
 <label>Date of birth <span class="req">*</span><input name="dob" type="date" min="1993-01-01" max="2009-01-01" required></label>
 <label>Passport size photo <span class="req">*</span><input name="photo" type="file" accept="image/*" required></label>
+<label>Gender <span class="req">*</span><select name="gender" required><option value="">Choose</option><option>Female</option><option>Male</option><option>Other</option></select></label>
+<label>Permanent address <span class="req">*</span><input name="perm" required minlength="5" maxlength="200" pattern="[^=+@\-].*"></label>
+<label><input type="checkbox" id="same">Temporary address is the same as permanent address</label>
+<label>Temporary (current) address <span class="req">*</span><input name="temp" required minlength="5" maxlength="200" pattern="[^=+@\-].*"></label>
 <label>Qualification <span class="req">*</span><select name="cls" required><option value="">Choose</option><option>12th pass</option><option>College student</option><option>Graduate or higher</option></select></label>
 <label>School or college <span class="req">*</span><input name="school" required maxlength="80" pattern="[A-Za-z0-9][A-Za-z0-9 .,'\-]*"></label>
 <label>Mobile, yours or guardian's (10 digits) <span class="req">*</span><input name="mobile" required pattern="[6-9][0-9]{9}" inputmode="numeric"></label>
 <label>Email <span class="req">*</span><input name="email" type="email" required></label>
 <label><input type="checkbox" required>I have passed Class 12 and my details are correct.</label>
+<label>Exam centre <span class="req">*</span><select name="center" required><option value="">Choose your centre</option><option value="Amar Jyoti Secondary School, Gangashahar, Bikaner">Bikaner: Amar Jyoti Secondary School, Gangashahar</option><option value="Arjun English Academy Sr. Sec. School, Barsinghsar">Barsinghsar: Arjun English Academy</option><option value="Choudhary Charan Singh Girls Hostel, Tilak Nagar, Bikaner">Bikaner: Ch. Charan Singh Girls Hostel (GIRLS ONLY)</option></select></label>
+<p><strong style="color:#c5221f">Choudhary Charan Singh Girls Hostel centre is only for girls.</strong></p>
 <button>Submit</button>
 <button type="reset">Clear form</button>
 </form>
@@ -288,13 +295,11 @@ header[hidden]{display:none}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
 // ===== EDIT THESE =====
-const API = "https://script.google.com/macros/s/AKfycbzTYpg6ZanlpsqvW6u42rV5pNPFbCygscIEmOGV35jz1i2xQyDBc_iikvfwTF5YSwL9tg/exec";
+const API = "https://script.google.com/macros/s/AKfycbyX79xXMWr4OfVDyFDBB3FqTL0oyuT11q93QaMAtFqtrCZGvupitglNKJzjidq2F5XDHg/exec";
 const EXAM = {
   name: "GK and Writing Competition 2027",
   date: "2027-01-31",
   time: "10:00 AM to 12:30 PM",
-  venue: "To be announced",
-  map: "",  // when decided, write the full place name and town here
   classes: "12th pass and above",
   lastDate: "2027-01-20",
   organiser: "For more information, contact:"
@@ -306,13 +311,6 @@ $("title").textContent = "सामान्य ज्ञान एवं ले
 $("foot").textContent = document.title = EXAM.name;
 $("org").textContent = EXAM.organiser;
 $("info").innerHTML = [["Exam date",nice(EXAM.date)],["Time",EXAM.time],["Who can apply",EXAM.classes],["Last date to register",nice(EXAM.lastDate)]].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join("");
-if(EXAM.map){
-  const a = document.createElement("a");
-  a.href = "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(EXAM.map);
-  a.target = "_blank"; a.rel = "noopener"; a.className = "btn";
-  a.textContent = EXAM.venue+" (open in Google Maps)";
-  $("place").append(a);
-} else $("place").textContent = "The venue is not decided yet. It will be announced here.";
 const days = Math.ceil((new Date(EXAM.date+"T00:00") - new Date())/864e5);
 $("count").textContent = days>0 ? `${days} days left. Exam on ${nice(EXAM.date)}.` : `Exam date: ${nice(EXAM.date)}`;
 
@@ -340,12 +338,12 @@ function pdf(s){
   else d.setFontSize(9).text("Paste photo here",171,74,{align:"center"});
   d.setFontSize(12);
   let y = 55;
-  [["Roll number",s.roll],["Student",s.name],["Parent",s.parent],["Date of birth",nice(s.dob)],["Qualification",s.cls],["College",s.school],["Exam date",nice(EXAM.date)],["Time",EXAM.time],["Venue",EXAM.venue]].forEach(r=>{
+  [["Roll number",s.roll],["Student",s.name],["Parent",s.parent],["Date of birth",nice(s.dob)],["Qualification",s.cls],["College",s.school],["Exam date",nice(EXAM.date)],["Time",EXAM.time],["Exam centre",s.center || "Contact the organiser"]].forEach(r=>{
     d.setFont("helvetica","bold").text(r[0],20,y);
     const lines = d.setFont("helvetica","normal").splitTextToSize(String(r[1]),75);
     d.text(lines,70,y); y += 6*lines.length+5;
   });
-  d.setFontSize(10).text(["Bring this card and a photo ID. Reach 30 minutes early.","Mobile phones are not allowed in the exam hall."],20,170);
+  d.setFontSize(10).text(["Bring this card and a photo ID. Reach 30 minutes early.","Mobile phones are not allowed in the exam hall."],20,178);
   d.text("Invigilator's signature: ______________",110,192);
   d.save(`admit-card-${s.roll}.pdf`);
 }
@@ -380,6 +378,17 @@ function handle(formId, action, boxId){
     btn.disabled = false;
   };
 }
+// girls-only centre is offered only when Female is chosen
+const f = $("reg"), girls = f.center.querySelector('option[value^="Choudhary"]');
+function syncForm(){
+  if(f.gender.value === "Female") f.center.append(girls); else girls.remove();
+  if($("same").checked) f.temp.value = f.perm.value;
+  f.temp.readOnly = $("same").checked;
+}
+f.addEventListener("input", syncForm);
+f.addEventListener("change", syncForm);
+f.addEventListener("reset", ()=>setTimeout(syncForm));
+syncForm();
 handle("reg","register","regMsg");
 handle("find","find","findMsg");
 handle("res","result","resMsg");
